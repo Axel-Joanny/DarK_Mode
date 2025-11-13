@@ -1,0 +1,483 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Corps du site */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #111;
+  color: #eee;
+  line-height: 1.6;
+}
+
+/* Barre de navigation fixe
+   Toujours visible en haut même lors du scroll */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 999999;
+}
+
+/* Conteneur de la navbar
+   Alignement horizontal avec flex */
+.barre-de-navig {
+  display: flex;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: relative;
+}
+
+/* Logo a gauche de la navbar */
+.logo {
+  position: absolute;
+  left: 20px;
+}
+
+.logo img {
+  height: 50px;
+  width: auto;
+}
+
+/* Liens de navigation au centre */
+.navig-lien {
+  list-style: none;
+  display: flex;
+  gap: 80px;
+  margin: 0 auto;
+}
+
+.navig-lien li {
+  margin: 0 10px;
+  text-align: center;
+}
+
+/* Style des liens */
+.navig-lien a {
+  font-family: "Cinzel", serif;
+  color: #eee;
+  text-decoration: none;
+  transition: color 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.navig-lien a:hover {
+  color: crimson;
+}
+
+/* Section Menu */
+.menu {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding-top: 80px; /* évite que la navbar masque le contenu */
+  overflow: hidden;
+}
+
+/* Vidéo d’arrière-plan */
+.menu-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.3;
+}
+
+/* logo et texte centrer avec flex */
+.menu-logo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  z-index: 1;
+  margin-bottom: 150px;
+}
+
+.menu-logo img {
+  max-width: 600px;
+  width: 80%;
+  height: auto;
+  z-index: 1;
+  margin-bottom: 20px;
+}
+
+/* texte sous le logo */
+.menu-text {
+  font-family: "Cinzel", serif;
+  font-size: 1.5rem;
+  color: #eee;
+  margin-top: 15px;
+  font-style: italic;
+  text-shadow: 2px 2px 6px black;
+  letter-spacing: 2px;
+}
+
+/* Fondu bas du Menu */
+.menu::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1));
+  z-index: 2;
+}
+
+/* Section Personnages */
+.perso {
+  position: relative;
+  padding: 80px 20px;
+  background: rgb(16, 16, 16);
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: center;
+}
+
+/* Titre section Personnages */
+.perso h2 {
+  font-family: "Cinzel", serif;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: crimson;
+  text-shadow: 2px 2px 6px black;
+}
+
+/* Grille responsive pour les personnages avec grid */
+.case-de-perso {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.case {
+  color: #eee;
+}
+
+/* Carte personnage 
+   Image et effet zoom grace a hover */
+.img-perso {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.img-perso img {
+  width: 100%;
+  display: block;
+  border-radius: 0px;
+  transition: transform 0.3s ease;
+}
+
+.img-perso:hover img {
+  transform: scale(1.1);
+}
+
+/* Texte description caché 
+   Apparaît grace a hover */
+.description {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.8);
+  color: #eee;
+  padding: 15px;
+  font-size: 0.9rem;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: all 0.4s ease;
+}
+
+.img-perso:hover .description {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Nom du personnage sous chaque image */
+.case h3 {
+  margin-top: 10px;
+  font-size: 1.2rem;
+  font-family: "Cinzel", serif;
+}
+
+/* Fondu haut Personnages */
+.perso::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+  z-index: 1;
+}
+
+/* Fondu bas Personnages */
+.perso::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1));
+  z-index: 2;
+}
+
+/* Section Histoire */
+.histoire {
+  position: relative;
+  min-height: 100vh;
+  padding: 80px 20px;
+  background: rgb(16, 16, 16);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Fondu haut Histoire */
+.histoire::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0));
+  z-index: 1;
+}
+
+/* Fondu bas Histoire */
+.histoire::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,1));
+  z-index: 2;
+}
+
+/* Bloc texte histoire centrer et espacer */
+.histoire-bloc-texte {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+/* Alignement image et texte */
+.bloc-gauche,
+.bloc-droite {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* Texte histoire */
+.texte-histoire {
+  flex: 0 0 auto;
+  max-width: 600px;
+  font-family: "Cinzel", serif;
+}
+
+.texte-histoire p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+/* Images histoire */
+.img-histoire img {
+  width: 100%;
+  max-width: 200px;
+  border: 2px solid #eee;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+}
+
+/* Titre section histoire */
+.histoire-titre {
+  font-family: "Cinzel", serif;
+  font-size: 2.5rem;
+  margin-bottom: 60px;
+  color: #eee;
+  text-align: center;
+  text-shadow: 2px 2px 6px black;
+}
+
+/* Bouton DarkMode */
+.BoutonDARRKKK {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 2px solid #eee;
+  color: #eee;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: "Cinzel", serif;
+  transition: all 0.3s ease;
+}
+
+.BoutonDARRKKK:hover {
+  background: #eee;
+  color: #000;
+}
+
+/* Mode clair */
+body.light-mode {
+  background-color: #949494;
+  color: #111;
+}
+
+body.light-mode header {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+body.light-mode .navig-lien a {
+  color: #111;
+}
+
+body.light-mode .navig-lien a:hover {
+  color: crimson;
+}
+
+body.light-mode .BoutonDARRKKK {
+  border-color: #111;
+  color: #111;
+}
+
+body.light-mode .BoutonDARRKKK:hover {
+  background: #111;
+  color: #fff;
+}
+
+body.light-mode .perso,
+body.light-mode .histoire {
+  background-color: #b4b4b4;
+}
+
+body.light-mode .histoire-titre,
+body.light-mode .perso h2 {
+  color: #111;
+}
+
+body.light-mode .description {
+  background: rgba(255, 255, 255, 0.8);
+  color: #111;
+}
+
+body.light-mode .img-histoire img {
+  border: 2px solid #111;
+}
+
+body.light-mode .case h3 {
+  color: #111;
+}
+
+/* Fondu haut et bas en mode clair */
+body.light-mode .menu::after {
+  background: linear-gradient(to bottom, rgba(206, 206, 206, 0), rgba(206, 206, 206, 1));
+}
+
+body.light-mode .perso::before,
+body.light-mode .histoire::before {
+  background: linear-gradient(to bottom, rgba(206, 206, 206, 1), rgba(206, 206, 206, 0));
+}
+
+body.light-mode .perso::after,
+body.light-mode .histoire::after {
+  background: linear-gradient(to bottom, rgba(206, 206, 206, 0), rgba(206, 206, 206, 1));
+}
+
+/* Modifications pour les écrans à 1024px */
+@media (max-width: 1024px) {
+  .navig-lien {
+    gap: 40px;
+  }
+  .texte-histoire {
+    max-width: 100%;
+  }
+  .img-auteur img {
+    width: 200px;
+  }
+}
+
+/* Pour les écrans à 768px */
+@media (max-width: 768px) {
+  .navig-lien {
+    gap: 20px;
+    font-size: 0.9rem;
+  }
+  .logo img {
+    height: 40px;
+  }
+  .lien-droite img {
+    height: 30px;
+  }
+  .menu-logo img {
+    max-width: 90%;
+  }
+  .menu-text {
+    font-size: 1.2rem;
+  }
+  .case-de-perso {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+  }
+  .bloc-gauche,
+  .bloc-droite {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .img-histoire img {
+    max-width: 150px;
+  }
+  .biographie {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .texte-auteur {
+    max-width: 100%;
+  }
+}
+
+/* Pour les écrans à 480px */
+@media (max-width: 480px) {
+  .navig-lien {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .perso h2,
+  .histoire-titre,
+  .auteur-titre {
+    font-size: 1.8rem;
+  }
+  body {
+    font-size: 0.9rem;
+  }
+  .menu-text {
+    font-size: 1rem;
+  }
+}
